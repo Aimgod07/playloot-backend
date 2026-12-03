@@ -1,0 +1,21 @@
+# Public origin of the deployed Worker (used to build absolute media URLs).
+# Optional: defaults to the request's own origin.
+WORKER_ORIGIN = "https://playloot-backend.choudharydeepanshu160.workers.dev"
+
+# Cloudflare Turnstile secret used to verify sign-in and sign-up tokens.
+# Fetch the real value with:
+#   npx wrangler turnstile widget get 0x4AAAAAAFXmATbXG4Sg1k1s --json
+# Cloudflare's always-pass test secret is 1x0000000000000000000000000000000AA
+TURNSTILE_SECRET_KEY = "1x0000000000000000000000000000000AA"
+
+# AES-GCM key (32 random bytes, base64) encrypts TOTP secrets at rest.
+# Generate one with:
+#   node -e "console.log(require('crypto').randomBytes(32).toString('base64'))"
+# Losing this key locks every enrolled player out of two-step verification.
+TWO_STEP_ENCRYPTION_KEY = "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA="
+
+# Set to "off" to skip Turnstile verification entirely during local development.
+# TURNSTILE_ENFORCE = "off"
+
+# Optional: only accept tokens issued for these hostnames.
+# TURNSTILE_HOSTNAMES = "localhost,playloot.pages.dev"

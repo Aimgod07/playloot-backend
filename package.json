@@ -1,0 +1,24 @@
+{
+  "name": "playloot-backend",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Playloot Cloudflare Worker API — session auth, wallets, leaderboard, rewards on D1 + R2",
+  "scripts": {
+    "dev": "wrangler dev --persist-to .wrangler/local-dev-state",
+    "deploy": "wrangler deploy",
+    "db:create": "wrangler d1 create playloot-db",
+    "db:migrate": "wrangler d1 migrations apply playloot-db --remote",
+    "db:migrate:local": "wrangler d1 migrations apply playloot-db --local --persist-to .wrangler/local-dev-state",
+    "db:seed": "wrangler d1 execute playloot-db --remote --file=./seed/demo.sql",
+    "db:seed:local": "wrangler d1 execute playloot-db --local --persist-to .wrangler/local-dev-state --file=./seed/demo.sql",
+    "bucket:create": "wrangler r2 bucket create playloot-media",
+    "tail": "wrangler tail"
+  },
+  "devDependencies": {
+    "wrangler": "^4.149.0"
+  },
+  "dependencies": {
+    "@block65/webcrypto-web-push": "^2.0.0"
+  }
+}

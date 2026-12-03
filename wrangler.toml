@@ -1,0 +1,56 @@
+name = "playloot-backend"
+main = "src/index.js"
+compatibility_date = "2025-09-01"
+
+# ---------------------------------------------------------------------------
+# D1 database  ->  run `npm run db:create` and paste the printed database_id here
+# ---------------------------------------------------------------------------
+[[d1_databases]]
+binding = "DB"
+database_name = "playloot-db"
+database_id = "be7c8b44-a725-4da7-9a33-161c7741e06f"
+migrations_dir = "migrations"
+
+# ---------------------------------------------------------------------------
+# R2 bucket  ->  run `npm run bucket:create`
+# ---------------------------------------------------------------------------
+[[r2_buckets]]
+binding = "MEDIA"
+bucket_name = "playloot-media"
+
+[vars]
+ENVIRONMENT = "production"
+# Comma-separated list of allowed browser origins.
+ALLOWED_ORIGINS = "http://localhost:5173,http://localhost:8787,capacitor://localhost,http://localhost,https://localhost,https://playloot.pages.dev,https://playloot-pms.pages.dev,https://playloot-backend.choudharydeepanshu160.workers.dev"
+SESSION_DAYS = "30"
+# Browser clients authenticate with the bearer token returned by login. Keeping
+# cross-site cookie auth disabled prevents CSRF on reward and redemption routes.
+SUPPORT_COOKIES = "off"
+# Coins awarded per full minute of tracked play time.
+COINS_PER_MINUTE = "10"
+# Minimum seconds before a play session can be claimed.
+MIN_CLAIM_SECONDS = "120"
+MAX_CLAIM_SECONDS = "7200"
+
+# ---------------------------------------------------------------------------
+# Cloudflare Turnstile
+#   Site key is public and is served to browsers via GET /api/config.
+#   The secret is set with: npx wrangler secret put TURNSTILE_SECRET_KEY
+#   Set TURNSTILE_ENFORCE = "off" to run locally without a secret.
+# ---------------------------------------------------------------------------
+TURNSTILE_SITE_KEY = "0x4AAAAAAFXmATbXG4Sg1k1s"
+TURNSTILE_ENFORCE = "on"
+# Only accept tokens minted for these hostnames, so a token harvested on a
+# lookalike domain cannot be replayed against this API.
+TURNSTILE_HOSTNAMES = "playloot.pages.dev,localhost,127.0.0.1,playloot-backend.choudharydeepanshu160.workers.dev"
+
+# Abuse limits.
+MAX_ACTIVE_SESSIONS = "3"
+ACTIVE_SESSION_WINDOW_MINUTES = "60"
+DAILY_EARN_CAP = "20000"
+
+[observability]
+enabled = true
+
+[triggers]
+crons = ["*/5 * * * *"]
